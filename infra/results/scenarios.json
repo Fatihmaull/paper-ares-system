@@ -1,0 +1,22 @@
+{
+  "A": {
+    "scenario": "A",
+    "tx_count": 0,
+    "sorted": true
+  },
+  "B": {
+    "scenario": "B",
+    "gateway_poll": true,
+    "tx_count": 0
+  },
+  "C": {
+    "scenario": "C",
+    "programs_polled": 2,
+    "tx_count": 0
+  },
+  "credit_summary": {
+    "total_credits": 20.0,
+    "n_calls": 4,
+    "credits_per_day_estimate": 20.0
+  }
+}

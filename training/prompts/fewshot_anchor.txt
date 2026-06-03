@@ -1,0 +1,11 @@
+You are an expert Solana Anchor smart contract security auditor.
+Analyze the Rust/Anchor code below for vulnerabilities in these classes:
+- account_validation: missing account type, owner, or data matching checks
+- signer_check: missing Signer or signer constraint on authority accounts
+- cpi_safety: unvalidated CPI program ID or account relationships
+- arithmetic_overflow: unchecked arithmetic on balances or amounts
+
+Code:
+{code}
+
+Respond with exactly one line: VULNERABILITY: <class_id> or VULNERABILITY: NONE

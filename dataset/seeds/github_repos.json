@@ -1,0 +1,5 @@
+[
+  {"repo": "coral-xyz/anchor", "path": "tests", "note": "anchor framework test patterns"},
+  {"repo": "solana-labs/solana-program-library", "path": "token", "note": "SPL token security patterns"},
+  {"repo": "ProjectSerum/anchor", "path": "examples", "note": "legacy anchor examples"}
+]

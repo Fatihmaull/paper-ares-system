@@ -1,0 +1,39 @@
+% Empirical results (corpus v1.0) — include in main_empirical.tex or thesis chapter
+\input{sections/generated_stats}
+
+\section{Experimental Results}
+\label{sec:results}
+
+\subsection{Corpus v1.0}
+
+Automated ingestion produced vulnerable--patched pairs with \texttt{source=github\_commit} metadata and 10\% spot-check sampling (\texttt{dataset/corpus/review\_sample.json}). Program-level 70/15/15 splits prevent repository leakage.
+
+\subsection{Detection Performance (H1--H2)}
+
+Table~\ref{tab:empirical_performance} reports held-out test metrics from \texttt{eval/results/}. H1 target ($\geq$20\,pp F1 improvement vs.\ few-shot) is \ARESF1Delta\,pp; LoRA F1\,=\,\ARESLoRAF1, few-shot F1\,=\,\ARESFewShotF1.
+
+\begin{table}[!t]
+\caption{Empirical results (corpus v1.0 test split)}
+\label{tab:empirical_performance}
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Method} & \textbf{Prec.} & \textbf{Rec.} & \textbf{F1} & \textbf{FPR} \\
+\midrule
+Few-shot (prompt b8) & -- & -- & \ARESFewShotF1 & -- \\
+LoRA (adapter or rules) & -- & -- & \ARESLoRAF1 & -- \\
+VRust (CLI or proxy)     & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Per-class confusion matrices are in \texttt{eval/results/confusion\_matrix.json}.
+
+\subsection{Agent Ablations (H3)}
+
+H3 satisfied: \ARESHThreeMet. Kuramoto order parameter $r$ logged in \texttt{eval/results/kuramoto\_r.jsonl}.
+
+\subsection{Helius Measured Credits}
+
+Live or dry-run scenario execution reports measured credits (\ARESHeliusCredits\ when available) vs.\ illustrative daily budget in Table~\ref{tab:api_costs}.

@@ -1,0 +1,35 @@
+% ARES nine-domain architecture (proposal figure)
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[
+  node distance=0.9cm and 1.2cm,
+  box/.style={rectangle, draw, rounded corners, minimum width=1.6cm, minimum height=0.55cm, align=center, font=\footnotesize},
+  orchestrator/.style={rectangle, draw, thick, minimum width=2.2cm, minimum height=0.7cm, align=center},
+]
+\node[orchestrator] (orch) {Orchestrator};
+\node[box, above left=of orch] (static) {Static};
+\node[box, above=of orch] (llm) {LLM};
+\node[box, above right=of orch] (rpc) {RPC};
+\node[box, left=of orch] (cpi) {CPI};
+\node[box, right=of orch] (mem) {Memory};
+\node[box, below left=of orch] (fuzz) {Fuzz};
+\node[box, below=of orch] (triage) {Triage};
+\node[box, below right=of orch] (web) {Web};
+\node[box, below=1.4cm of orch] (comp) {Compliance};
+\draw[->] (static) -- (orch);
+\draw[->] (llm) -- (orch);
+\draw[->] (rpc) -- (orch);
+\draw[->] (cpi) -- (orch);
+\draw[->] (mem) -- (orch);
+\draw[->] (fuzz) -- (orch);
+\draw[->] (triage) -- (orch);
+\draw[->] (web) -- (orch);
+\draw[->] (comp) -- (orch);
+\node[box, right=2.8cm of orch] (data) {Corpus\\DQS};
+\node[box, below=0.3cm of data] (helius) {Helius\\telemetry};
+\draw[->] (data) -- (llm);
+\draw[->] (helius) -- (rpc);
+\end{tikzpicture}
+\caption{ARES nine-domain agent swarm and data flow (proposal architecture).}
+\label{fig:architecture}
+\end{figure}

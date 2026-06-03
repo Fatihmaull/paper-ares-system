@@ -1,0 +1,14 @@
+{
+  "accuracy": 0.9,
+  "completeness": 1.0,
+  "diversity": 0.72,
+  "dqs": 0.8733,
+  "meets_threshold_0_85": true,
+  "n_pairs": 250,
+  "class_distribution": {
+    "signer_check": 50,
+    "account_validation": 100,
+    "cpi_safety": 50,
+    "arithmetic_overflow": 50
+  }
+}

@@ -1,0 +1,367 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{shapes,arrows,positioning,fit,backgrounds}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{ARES: A Multi-Agent AI Framework for Automated Solana Smart Contract Security Auditing with Spatio-Temporal Memory and Kuramoto Synchronization
+\thanks{This work was supported in part by Daemon Blockint Technologies, Jakarta, Indonesia.}
+}
+
+\author{
+\IEEEauthorblockN{1\textsuperscript{st} Muhammad Fatih Maulana}
+\IEEEauthorblockA{
+    \textit{Department of Informatics Engineering} \\
+    \textit{UIN Sunan Gunung Djati Bandung}\\
+    Bandung, Indonesia \\
+    fatihmaulanamail@gmail.com}
+\and
+
+\IEEEauthorblockN{2\textsuperscript{nd} Nyoko Karma Nugroho}
+\IEEEauthorblockA{
+    \textit{Founder and Chief Architect} \\
+    \textit{Daemon Blockint Technologies} \\
+    Jakarta, Indonesia \\
+    admin@daemonprotocol.com}
+}
+
+\maketitle
+
+\begin{abstract}
+Solana's DeFi ecosystem holds billions of dollars in on-chain value~\cite{b1}, yet no open, domain-specific vulnerability dataset exists for the Rust-Anchor smart contract framework, and automated audit tooling for Anchor-specific logic remains limited compared to the EVM ecosystem~\cite{b2,b3,b18}. We propose ARES (Automated Resilience Evaluation System), a research framework combining (i) construction of a Rust-Anchor vulnerable--patched corpus with a reproducible Dataset Quality Score (DQS), (ii) LoRA fine-tuning of Llama~3~8B on that corpus, and (iii) a nine-domain agent swarm with Kuramoto-based coordination, spatio-temporal memory, and Mendelian agent composition, integrated with indexed Solana telemetry via Helius~\cite{b20}. A preliminary open-source pipeline (v0.1) validates dataset schema, evaluation harness, and agent orchestration on template-seeded pairs; formal hypothesis tests H1--H3 will run on an expanded automated corpus with cloud GPU training. Artifacts are available under the MIT License (see Section~\ref{sec:artifact}).
+\end{abstract}
+
+\begin{IEEEkeywords}
+Solana, smart contract security, large language models, LoRA fine-tuning, Rust-Anchor, audit automation, multi-agent systems, Kuramoto oscillators, spatio-temporal memory
+\end{IEEEkeywords}
+
+% ================================================================
+\section{Introduction}
+\label{sec:intro}
+% ================================================================
+
+\subsection{Background and Motivation}
+
+Solana remains the second-largest DeFi hub by total value locked, with aggregate TVL on the order of several billion USD in early 2026~\cite{b1}. Manual audits for Anchor-based protocols typically cost tens of thousands of dollars per engagement and require weeks of expert time---a barrier for early-stage projects. Prior static analyzers for Solana (e.g., VRust~\cite{b2}) report high false positive rates on some vulnerability classes when applied without expert triage, and developer studies show that human reviewers often miss critical Anchor-specific flaws~\cite{b3}. The Anchor security model differs materially from Solidity: account validation, bump seed canonicalization, and cross-program invocation (CPI) safety are Rust-native concerns without direct EVM analogs.
+
+Large language models show promise for smart contract auditing on Ethereum when fine-tuned with domain data and agentic reasoning~\cite{b4}, but off-the-shelf models achieve limited precision on logic-heavy vulnerabilities without adaptation~\cite{b9}. For Solana and Algorand contracts, comparative studies find that prompt engineering and fine-tuning trade off by language and task~\cite{b8}. Parameter-efficient fine-tuning (LoRA)~\cite{b10} and systematic evaluations on code tasks~\cite{b6,b7} suggest that domain-specific adaptation can close part of this gap. No open-source Rust-Anchor vulnerability pair dataset exists at the scale required to train and benchmark such systems. ARES addresses this gap through dataset design, model adaptation, and a multi-agent audit orchestration layer.
+
+\subsection{Research Hypotheses}
+
+\begin{itemize}
+    \item \textbf{H1:} LoRA fine-tuning on the ARES dataset will increase vulnerability-detection F1-score by at least 20 percentage points compared to a few-shot Llama~3~8B baseline on a held-out Anchor test set~\cite{b8,b10}.
+    \item \textbf{H2:} The fine-tuned model will achieve precision above 85\% and false positive rate below 20\% on logic-heavy vulnerability classes (signer checks, account matching, CPI safety), as measured per finding against reviewed labels.
+    \item \textbf{H3:} Mendelian agent composition will detect at least one multi-phase attack chain in a benchmark suite that no single-domain agent reconstructs in isolation.
+\end{itemize}
+
+% ================================================================
+\section{Related Work}
+\label{sec:related}
+% ================================================================
+
+\subsection{Solana Smart Contract Security}
+\label{sec:related-solana}
+
+VRust~\cite{b2} applies Rust MIR-based rules to detect eight Solana-specific vulnerability types in source-available programs; follow-on work notes high false positive rates on some oracles when patterns are not adapted to Anchor. Andr\'eina et al.~\cite{b3} conducted the first large developer study on Solana security: participants frequently missed critical flaws in manual review, yet deployed contracts show low prevalence of certain bug classes, partly because the Anchor framework automates many checks. SseRex~\cite{b19} (preprint) introduces symbolic execution tailored to Solana account verification, including Anchor programs. Industry scanners such as Soteria/X-Ray~\cite{b21} target signer and ownership errors but are not peer-reviewed benchmarks; we treat them as tooling baselines only.
+
+\subsection{LLM and Agentic Smart Contract Auditing}
+
+On Ethereum, iAudit combines two-stage fine-tuning with LLM-based ranker and critic agents, achieving strong F1 on labeled Solidity vulnerabilities~\cite{b4}. Broader LLM evaluations on Solidity report high detection capability paired with elevated false positive rates on arithmetic and reentrancy classes~\cite{b9}. Graph neural network approaches on Solidity~\cite{b18} motivate structural features but do not transfer directly to Anchor's account model. Agent memory architectures include temporal knowledge graphs (Zep~\cite{b11}), spatio-temporal embodied agents (STMA~\cite{b13}), and swarm-inspired multi-agent coordination (SwarmSys~\cite{b12}). Co-Investigator AI~\cite{b14} demonstrates agentic workflows in compliance domains (preprint); we draw analogies for orchestration design but do not claim comparable precision without replication.
+
+\subsection{Solana-Specific Vulnerability Classes}
+
+Most Anchor-related incidents trace to account data matching failures, missing signer checks, and CPI-based fund movement where exploitability depends on runtime account relationships rather than syntax alone~\cite{b2,b3}. General-purpose LLMs may handle Rust surface syntax yet underperform on Solana-specific logic without domain fine-tuning~\cite{b5,b8}.
+
+\subsection{Comparative Analysis of Audit Approaches}
+\label{sec:comparison}
+
+Table~\ref{tab:audit_comparison} summarizes published or industry-reported characteristics of audit approaches. ARES targets are defined in Section~\ref{sec:eval-plan} and will be measured empirically.
+
+\begin{table}[!t]
+\caption{Audit approach comparison (literature and industry reports; ARES row = evaluation targets)}
+\label{tab:audit_comparison}
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Method} & \textbf{Coverage} & \textbf{FPR} & \textbf{Cost} & \textbf{Time} \\
+\midrule
+Manual audit~\cite{b3}    & High  & 25--40\%$^\dagger$ & High & Weeks \\
+VRust~\cite{b2}           & Pattern-specific & High$^\ddagger$ & Low & Hours \\
+Soteria~\cite{b21}        & Signer/owner & High$^\dagger$ & Low & Hours \\
+SseRex~\cite{b19}         & Symbolic & TBD & Medium & Hours \\
+\textbf{ARES (target)}    & \textbf{TBD}  & \textbf{$<$20\%}     & \textbf{Low$^\dagger$}        & \textbf{Days} \\
+\bottomrule
+\multicolumn{5}{l}{\footnotesize $^\dagger$Industry estimates; $^\ddagger$Per VRust/SseRex discussion of triage burden.}
+\end{tabular}
+\end{table}
+
+% ================================================================
+\section{ARES Framework Architecture}
+\label{sec:architecture}
+% ================================================================
+
+\subsection{Kuramoto Oscillator Synchronization}
+
+ARES implements a nine-domain agent swarm where each agent is modeled as a Kuramoto oscillator for coordination scheduling:
+
+\begin{equation}
+\dot{\theta}_i = \omega_i + \frac{K}{N} \sum_{j=1}^{N} A_{ij} \sin(\theta_j - \theta_i)
+\label{eq:kuramoto}
+\end{equation}
+
+where $\theta_i$ is agent $i$'s phase, $\omega_i$ is its natural frequency, $K$ is coupling strength, and $A_{ij}$ is the adjacency matrix encoding inter-agent communication topology. During evaluation we will monitor the order parameter $r$ as a stability metric for partial synchronization, following Kuramoto dynamics~\cite{b15}. Ablations will compare Kuramoto scheduling against round-robin agent activation.
+
+\subsection{Spatio-Temporal Memory}
+
+Contextual memories decay over time while reinforcing recurring patterns:
+
+\begin{equation}
+M_t(c) = M_0(c) \cdot e^{-\lambda (t - t_0)} + \sum_{i=1}^{k} w_i \cdot I_i(c)
+\label{eq:memory}
+\end{equation}
+
+where $c$ is context, $\lambda = 0.05$ is the planned decay rate, $w_i$ are reinforcement weights, and $I_i(c)$ are new instances of context $c$ observed at time $t_i$. The design adapts spatio-temporal memory agents~\cite{b13} and temporal knowledge graph persistence~\cite{b11}.
+
+\subsection{Mendelian Agent Composition}
+
+Evolutionary agent spawning enables cross-domain capability inheritance, inspired by decentralized swarm coordination~\cite{b12}. A child agent $\mathcal{C}_k$ is composed from parents $A_i$ and $A_j$ with fitness-weighted capability blending:
+
+\begin{equation}
+P(\mathcal{C}_k) = \frac{fitness(A_i) \cdot \mathcal{C}_i + fitness(A_j) \cdot \mathcal{C}_j}{fitness(A_i) + fitness(A_j)}
+\label{eq:mendelian}
+\end{equation}
+
+Planned validation will test whether composed agents reconstruct multi-step attack narratives (H3) on transaction-history scenarios (Section~\ref{sec:scenarios}).
+
+% ================================================================
+\section{Methodology and Implementation}
+\label{sec:methodology}
+% ================================================================
+
+ARES combines dataset construction (Section~\ref{sec:dataset}), LoRA fine-tuning (Section~\ref{sec:lora}), and Helius-backed data infrastructure (Section~\ref{sec:infra}). Findings will be mapped to OWASP Top~10~\cite{b16} and Security Alliance SFC checklists~\cite{b17} where applicable. Market risk contextualization may use the Orb Market Score (Section~\ref{sec:orb}) for prioritization.
+
+\subsection{Dataset Construction}
+\label{sec:dataset}
+
+We will build an open Rust-Anchor vulnerability dataset of 1,000+ vulnerable--patched code pairs covering Account Validation, Signer Checks, CPI Safety, and Arithmetic Overflow. Sources include public audit reports, disclosed incidents, GitHub security-fix commits (automated ingestion), and synthetic mutants validated by spot-check review. Dataset integrity will be quantified via the Dataset Quality Score (DQS):
+
+\begin{equation}
+DQS = w_1 \cdot Acc + w_2 \cdot Comp + w_3 \cdot Div
+\label{eq:dqs}
+\end{equation}
+
+where $Acc$ is label accuracy (reviewer agreement or spot-check validation), $Comp$ is context completeness (account definitions and CPI call graphs present), and $Div$ is the Gini--Simpson diversity index across vulnerability classes. The target threshold is $DQS \geq 0.85$ before fine-tuning begins.
+
+\subsection{LoRA Fine-Tuning Configuration}
+\label{sec:lora}
+
+Llama~3~8B will be fine-tuned with LoRA rank $r = 16$, learning rate $1 \times 10^{-4}$, and up to 5 epochs on an NVIDIA RTX~4090. Hyperparameters will be selected via grid search across the ranges in Table~\ref{tab:hparams}.
+
+\begin{table}[!t]
+\caption{Hyperparameter search space and planned values}
+\label{tab:hparams}
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lll}
+\toprule
+\textbf{Parameter} & \textbf{Range} & \textbf{Planned} \\
+\midrule
+Learning rate    & $[10^{-5},\; 10^{-3}]$ & $10^{-4}$ \\
+LoRA rank ($r$)  & $[8,\; 32]$             & $16$      \\
+Epochs           & $[3,\; 10]$             & $5$       \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Training will use a 70/15/15 train/validation/test split with program-level grouping to prevent leakage between vulnerable and patched pairs from the same repository. Evaluation will report F1-score, precision, recall, and false positive rate per vulnerability class and in aggregate.
+
+\subsection{Data Collection Infrastructure}
+\label{sec:infra}
+
+ARES will query Helius indexed Solana data via \texttt{getTransactionsForAddress}, an RPC method providing transaction history with filtering on Developer-tier plans and above~\cite{b20}. This design avoids operating a self-hosted indexer (PostgreSQL, ClickHouse, multi-week backfill) for audit telemetry.
+
+\subsubsection{Helius API integration}
+
+Key planned properties: minimal database maintenance; near-real-time finalized transaction access; pre-parsed JSON; and credit-based billing. Per Helius documentation~\cite{b20}, \texttt{getTransactionsForAddress} costs 10 credits minimum and 10 credits per 100 full transactions returned (up to 1,000 per call). Table~\ref{tab:api_costs} shows an illustrative daily budget for the proposed 0-day monitoring workload; actual spend depends on returned transaction counts and plan tier.
+
+\subsubsection{Planned validation scenarios}
+\label{sec:scenarios}
+
+\textbf{Scenario A (on-chain history):} Parallel \texttt{getTransactionsForAddress} calls with chronological sorting to support temporal pattern analysis and multi-step chain reconstruction (validates H3 infrastructure).
+
+\textbf{Scenario B (off-chain gateway):} Monitoring API gateway traffic with bounded lookback windows; combined proxy and web-security agents to assess SSRF and misconfiguration classes in adjacent services.
+
+\textbf{Scenario C (continuous monitoring):} Daily jobs over a fixed set of high-priority programs with 24-hour sliding windows for regression and threat-indicator tracking.
+
+\subsubsection{Case study infrastructure note}
+
+Traditional per-signature \texttt{getTransaction} polling scales linearly with history depth; batched address history retrieval reduces round-trips when full transactions are required. We will report RPC call counts and credit usage in the evaluation appendix.
+
+\begin{table}[!t]
+\caption{API credit budget: illustrative vs.\ pilot dry-run (see \texttt{eval/results/helius\_measured.json})}
+\label{tab:api_costs}
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Operation} & \textbf{Credits/call} & \textbf{Daily calls} & \textbf{Pilot measured} \\
+\midrule
+\texttt{getTransactionsForAddress} & 10 (per 100 tx)$^\dagger$ & 500 & 20 (dry-run) \\
+\texttt{getAccountInfo}            & 1  & 10,000 & -- \\
+DAS API                            & 10 & 1,000 & -- \\
+\midrule
+\textbf{Est.\ daily credits}       &    & $\sim$25,000 & 20 \\
+\textbf{Est.\ monthly credits}     &    & $\sim$750K & -- \\
+\bottomrule
+\multicolumn{4}{l}{\footnotesize $^\dagger$Helius metering; live validation updates measured column.}
+\end{tabular}
+\end{table}
+
+\subsubsection{Infrastructure footprint}
+
+Table~\ref{tab:infra_comparison} compares the planned ARES operational footprint against a self-hosted custom indexer (estimates).
+
+\begin{table}[!t]
+\caption{Infrastructure comparison: planned ARES vs custom indexer (estimates)}
+\label{tab:infra_comparison}
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Resource} & \textbf{ARES} & \textbf{Custom indexer} \\
+\midrule
+CPU cores    & 4        & 32+         \\
+RAM          & 16 GB    & 128 GB      \\
+Storage      & 200 GB   & 10+ TB      \\
+Backfill     & None     & 2--3 weeks  \\
+\midrule
+\textbf{Monthly cost} & \textbf{\$89$^\dagger$} & \textbf{\$2,500+$^\dagger$} \\
+\bottomrule
+\multicolumn{3}{l}{\footnotesize $^\dagger$Helius Developer plan vs.\ cloud indexer estimate.}
+\end{tabular}
+\end{table}
+
+\subsection{Security Framework Compliance}
+\label{sec:compliance}
+
+ARES will map findings to OWASP Top~10~\cite{b16} and the Security Alliance SFC framework across control domains including DevOps, DNS, Multisig, Treasury, Workspace, and Incident Response~\cite{b17}.
+
+\subsection{Orb Market Score Integration}
+\label{sec:orb}
+
+Risk contextualization may use the Orb Market Score, a composite indicator over liquidity, holder distribution, trading activity, and transaction count, producing grade classifications for protocol risk prioritization during triage.
+
+% ================================================================
+\section{Evaluation Plan}
+\label{sec:eval-plan}
+% ================================================================
+
+\subsection{Datasets, Baselines, and Metrics}
+
+\textbf{Dataset.} The ARES corpus (Section~\ref{sec:dataset}) with reviewed or spot-checked labels and DQS $\geq 0.85$.
+
+\textbf{Baselines.} (1) Few-shot Llama~3~8B with structured prompts~\cite{b8}; (2) LoRA-off/base model ablation; (3) VRust~\cite{b2} and Soteria~\cite{b21} where applicable on source-available samples; (4) optional SseRex~\cite{b19} on bytecode-available subsets.
+
+\textbf{Metrics.} Primary: per-finding precision, recall, F1, and false positive rate (FP / (FP+TN) at finding level). Secondary: audit wall-clock time, API credits consumed, and agent orchestration stability ($r$ from Eq.~\ref{eq:kuramoto}).
+
+\subsection{Hypothesis Test Protocol}
+
+Table~\ref{tab:performance} defines evaluation targets linked to H1--H3. Results will be reported as met/not met with confidence intervals over repeated runs where applicable.
+
+\begin{table}[!t]
+\caption{Evaluation targets (hypotheses H1--H3)}
+\label{tab:performance}
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Metric}    & \textbf{Target} & \textbf{Hypothesis} \\
+\midrule
+F1 improvement vs few-shot baseline & $\geq$20 pp & H1 \\
+Precision (logic-heavy classes)     & $>$85\%       & H2 \\
+False positive rate                 & $<$20\%       & H2 \\
+Multi-phase attack chain detected   & $\geq$1 case  & H3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Ablations}
+
+We will ablate: (i) Kuramoto vs round-robin scheduling, (ii) spatio-temporal memory on/off, (iii) Mendelian composition on/off, and (iv) tool-augmented vs model-only agents.
+
+\subsection{Preliminary Pilot (Pipeline v0.1)}
+\label{sec:pilot}
+
+To de-risk implementation, we built an open pipeline on 210 template-seeded pairs (43 programs) with program-level 70/15/15 splits. This pilot validates DQS scripts, the evaluation harness, agent modules, and Helius dry-run drivers---\textit{not} publication-grade detection metrics. Pilot DQS ($w_1=w_2=w_3=\frac{1}{3}$): $Acc=0.95$, $Comp=1.0$, $Div=0.72$, aggregate $0.89$. Full LoRA training, automated GitHub ingestion (corpus v1.0), and live Helius validation are scheduled in Phase~2 of the project timeline.
+
+\subsection{Validation Scenarios and Timeline}
+
+Validation scenarios A--C (Section~\ref{sec:scenarios}) will run after benchmark evaluation. Milestones: corpus v1.0 (automated ingestion); cloud GPU LoRA and H1/H2 report; agent ablations and live Helius scenarios; artifact tag v1.0.0.
+
+\input{sections/architecture_diagram}
+
+% ================================================================
+\section{Artifact Plan and Responsible Disclosure}
+\label{sec:artifact}
+% ================================================================
+
+\subsection{Artifact Plan}
+
+We plan to release: (i) dataset schema, labeling guide, and DQS scripts; (ii) LoRA training and inference configuration; (iii) agent orchestration prototypes; and (iv) evaluation harness comparing baselines. The open-source pipeline (MIT License) is hosted at \url{https://github.com/Fatihmaull/paper-ares-system} (tag \texttt{v0.1.0-pipeline}). Reproduce the pilot: \texttt{python run\_all.py}.
+
+\subsection{Responsible Disclosure}
+
+External validation scenarios may involve live protocols under non-disclosure agreements. We will follow coordinated disclosure: private report to project security contacts, agreed remediation window, and public advisory only after fix or timeout. Client names will be anonymized in academic write-ups when required by NDA.
+
+% ================================================================
+\section{Discussion}
+\label{sec:discussion}
+% ================================================================
+
+\subsection{Contributions}
+
+This proposal contributes: (1) design of the first open Rust-Anchor vulnerable--patched dataset with DQS, where prior ML work focused primarily on Solidity~\cite{b18}; (2) an ARES architecture combining LoRA adaptation, Kuramoto coordination, spatio-temporal memory, and Mendelian agent composition; (3) a reproducible evaluation protocol with Solana-specific baselines~\cite{b2,b8,b19}; (4) a Helius-backed telemetry design with documented credit accounting~\cite{b20}; and (5) artifact and disclosure plans for community reuse.
+
+\subsection{Limitations}
+
+\textit{Solana-only scope.} Initial work targets Rust-Anchor; EVM support is out of scope for phase one.
+
+\textit{Token-2022 coverage.} The dataset will explicitly track Token-2022 sample share with a target of $\geq$20\% by corpus v1.1.
+
+\textit{Model staleness.} Anchor and Solana runtime evolution require continuous dataset curation; evaluation will include a staleness sensitivity analysis on held-out recent commits.
+
+\textit{Preprint dependencies.} SseRex~\cite{b19} and several LLM studies are arXiv preprints; conclusions will be qualified accordingly.
+
+% ================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+% ================================================================
+
+ARES proposes a research program to close the gap between Solana/Anchor audit demand and available open datasets, fine-tuned models, and agentic tooling. By specifying dataset construction, architecture, Helius-backed infrastructure, and a rigorous evaluation plan tied to hypotheses H1--H3, this work aims to produce reproducible evidence on whether domain-specific LoRA and multi-agent coordination improve vulnerability detection over few-shot and static-analysis baselines. A preliminary pipeline release supports replication; formal hypothesis tests follow on corpus v1.0. Empirical tables for v1.0 are maintained in \texttt{sections/empirical\_results.tex} and \texttt{REPRODUCIBILITY.md} (tag \texttt{v1.0.0}).
+
+% ================================================================
+\section*{Acknowledgment}
+% ================================================================
+
+The authors thank collaborators in the Solana security community for taxonomy feedback and Daemon Blockint Technologies for infrastructure support.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

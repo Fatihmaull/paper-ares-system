@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ARES Corpus Pair",
+  "type": "object",
+  "required": ["id", "program_id", "class", "vulnerable_path", "patched_path", "source"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^ARES-[0-9]{4}$" },
+    "program_id": { "type": "string" },
+    "class": {
+      "enum": ["account_validation", "signer_check", "cpi_safety", "arithmetic_overflow"]
+    },
+    "token2022": { "type": "boolean", "default": false },
+    "vulnerable_path": { "type": "string" },
+    "patched_path": { "type": "string" },
+    "source": { "enum": ["template", "audit_report", "github_commit", "synthetic_variant"] },
+    "labelers": { "type": "array", "items": { "type": "string" } },
+    "label_agreement": { "type": "boolean" },
+    "has_account_defs": { "type": "boolean" },
+    "has_cpi_graph": { "type": "boolean" }
+  }
+}

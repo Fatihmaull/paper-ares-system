@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+*.egg-info/
+dist/
+build/
+
+# ML artifacts
+training/output/
+training/adapters/
+*.pt
+*.safetensors
+
+# LaTeX
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.synctex.gz
+
+# IDE
+.idea/
+.vscode/
+
+# Eval outputs
+eval/results/
+*.jsonl
+
+# Secrets
+.env.local
+helius_api_key.txt

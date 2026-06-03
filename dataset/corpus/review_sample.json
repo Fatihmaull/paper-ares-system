@@ -1,0 +1,152 @@
+[
+  {
+    "id": "ARES-0104",
+    "class": "arithmetic_overflow",
+    "repo_url": "https://github.com/coral-xyz/anchor",
+    "spot_check_status": "pending"
+  },
+  {
+    "id": "ARES-0098",
+    "class": "cpi_safety",
+    "repo_url": "https://github.com/coral-xyz/anchor",
+    "spot_check_status": "pending"
+  },
+  {
+    "id": "ARES-0052",
+    "class": "account_validation",
+    "repo_url": "https://github.com/coral-xyz/anchor",
+    "spot_check_status": "pending"
+  },
+  {
+    "id": "ARES-0154",
+    "class": "arithmetic_overflow",
+    "repo_url": "https://github.com/coral-xyz/anchor",
+    "spot_check_status": "pending"
+  },
+  {
+    "id": "ARES-0046",
+    "class": "signer_check",
+    "repo_url": "https://github.com/coral-xyz/anchor",
+    "spot_check_status": "pending"
+  },
+  {
+    "id": "ARES-0059",
+    "class": "arithmetic_overflow",
+    "repo_url": "https://github.com/coral-xyz/anchor",
+    "spot_check_status": "pending"
+  },
+  {
+    "id": "ARES-0064",
+    "class": "arithmetic_overflow",
+    "repo_url": "https://github.com/coral-xyz/anchor",
+    "spot_check_status": "pending"
+  },
+  {
+    "id": "ARES-0035",
+    "class": "account_validation",
+    "repo_url": "https://github.com/coral-xyz/anchor",
+    "spot_check_status": "pending"
+  },
+  {
+    "id": "ARES-0195",
+    "class": "account_validation",
+    "repo_url": "https://github.com/coral-xyz/anchor",
+    "spot_check_status": "pending"
+  },
+  {
+    "id": "ARES-0023",
+    "class": "cpi_safety",
+    "repo_url": "https://github.com/coral-xyz/anchor",
+    "spot_check_status": "pending"
+  },
+  {
+    "id": "ARES-0065",
+    "class": "account_validation",
+    "repo_url": "https://github.com/coral-xyz/anchor",
+    "spot_check_status": "pending"
+  },
+  {
+    "id": "ARES-0187",
+    "class": "account_validation",
+    "repo_url": "https://github.com/coral-xyz/anchor",
+    "spot_check_status": "pending"
+  },
+  {
+    "id": "ARES-0099",
+    "class": "arithmetic_overflow",
+    "repo_url": "https://github.com/coral-xyz/anchor",
+    "spot_check_status": "pending"
+  },
+  {
+    "id": "ARES-0136",
+    "class": "signer_check",
+    "repo_url": "https://github.com/coral-xyz/anchor",
+    "spot_check_status": "pending"
+  },
+  {
+    "id": "ARES-0176",
+    "class": "signer_check",
+    "repo_url": "https://github.com/coral-xyz/anchor",
+    "spot_check_status": "pending"
+  },
+  {
+    "id": "ARES-0180",
+    "class": "account_validation",
+    "repo_url": "https://github.com/coral-xyz/anchor",
+    "spot_check_status": "pending"
+  },
+  {
+    "id": "ARES-0138",
+    "class": "cpi_safety",
+    "repo_url": "https://github.com/coral-xyz/anchor",
+    "spot_check_status": "pending"
+  },
+  {
+    "id": "ARES-0241",
+    "class": "signer_check",
+    "repo_url": "https://github.com/coral-xyz/anchor",
+    "spot_check_status": "pending"
+  },
+  {
+    "id": "ARES-0160",
+    "class": "account_validation",
+    "repo_url": "https://github.com/coral-xyz/anchor",
+    "spot_check_status": "pending"
+  },
+  {
+    "id": "ARES-0126",
+    "class": "signer_check",
+    "repo_url": "https://github.com/coral-xyz/anchor",
+    "spot_check_status": "pending"
+  },
+  {
+    "id": "ARES-0248",
+    "class": "cpi_safety",
+    "repo_url": "https://github.com/coral-xyz/anchor",
+    "spot_check_status": "pending"
+  },
+  {
+    "id": "ARES-0108",
+    "class": "cpi_safety",
+    "repo_url": "https://github.com/coral-xyz/anchor",
+    "spot_check_status": "pending"
+  },
+  {
+    "id": "ARES-0185",
+    "class": "account_validation",
+    "repo_url": "https://github.com/coral-xyz/anchor",
+    "spot_check_status": "pending"
+  },
+  {
+    "id": "ARES-0157",
+    "class": "account_validation",
+    "repo_url": "https://github.com/coral-xyz/anchor",
+    "spot_check_status": "pending"
+  },
+  {
+    "id": "ARES-0151",
+    "class": "signer_check",
+    "repo_url": "https://github.com/coral-xyz/anchor",
+    "spot_check_status": "pending"
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "version": "1.0",
+  "classes": [
+    {
+      "id": "account_validation",
+      "name": "Account Validation",
+      "description": "Missing or insufficient account type, owner, or data matching checks",
+      "requires_cpi_graph": false
+    },
+    {
+      "id": "signer_check",
+      "name": "Signer Checks",
+      "description": "Missing signer validation on authority accounts",
+      "requires_cpi_graph": false
+    },
+    {
+      "id": "cpi_safety",
+      "name": "CPI Safety",
+      "description": "Unvalidated CPI target program or account relationships",
+      "requires_cpi_graph": true
+    },
+    {
+      "id": "arithmetic_overflow",
+      "name": "Arithmetic Overflow",
+      "description": "Unchecked arithmetic on balances or amounts",
+      "requires_cpi_graph": false
+    }
+  ],
+  "tags": ["token2022"]
+}
