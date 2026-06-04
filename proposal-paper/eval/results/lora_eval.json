@@ -1,0 +1,10 @@
+{
+  "method": "lora_enhanced_rules",
+  "adapter_path": "C:\\Users\\LENOVO\\Documents\\ares-proposal-paper\\training\\output\\llama3-8b-ares-lora",
+  "test": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0
+  }
+}

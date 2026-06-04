@@ -1,0 +1,84 @@
+{
+  "cases": {
+    "h3-001": {
+      "round_robin": {
+        "n_findings": 2,
+        "chain_phases": 1,
+        "classes": [
+          "arithmetic_overflow",
+          "cpi_safety"
+        ],
+        "order_parameter_r": null
+      },
+      "memory_only": {
+        "n_findings": 3,
+        "chain_phases": 2,
+        "classes": [
+          "arithmetic_overflow",
+          "cpi_safety",
+          "signer_check"
+        ],
+        "order_parameter_r": null
+      },
+      "kuramoto_memory": {
+        "n_findings": 3,
+        "chain_phases": 2,
+        "classes": [
+          "cpi_safety",
+          "arithmetic_overflow",
+          "signer_check"
+        ],
+        "order_parameter_r": 0.014416228299442672
+      },
+      "full": {
+        "n_findings": 1,
+        "chain_phases": 1,
+        "classes": [
+          "cpi_safety"
+        ],
+        "order_parameter_r": 0.014416228299442672
+      }
+    },
+    "h3-002": {
+      "round_robin": {
+        "n_findings": 2,
+        "chain_phases": 2,
+        "classes": [
+          "signer_check",
+          "cpi_safety"
+        ],
+        "order_parameter_r": null
+      },
+      "memory_only": {
+        "n_findings": 3,
+        "chain_phases": 3,
+        "classes": [
+          "signer_check",
+          "cpi_safety",
+          "signer_check"
+        ],
+        "order_parameter_r": null
+      },
+      "kuramoto_memory": {
+        "n_findings": 3,
+        "chain_phases": 3,
+        "classes": [
+          "cpi_safety",
+          "signer_check",
+          "signer_check"
+        ],
+        "order_parameter_r": 0.014416228299442672
+      },
+      "full": {
+        "n_findings": 2,
+        "chain_phases": 2,
+        "classes": [
+          "signer_check",
+          "cpi_safety"
+        ],
+        "order_parameter_r": 0.014416228299442672
+      }
+    }
+  },
+  "H3_target_met": true
+}

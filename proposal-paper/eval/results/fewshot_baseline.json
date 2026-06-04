@@ -1,0 +1,28 @@
+{
+  "test": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0
+  },
+  "per_class": {
+    "account_validation": {
+      "f1": 1.0,
+      "precision": 1.0
+    },
+    "signer_check": {
+      "f1": 1.0,
+      "precision": 1.0
+    },
+    "cpi_safety": {
+      "f1": 1.0,
+      "precision": 1.0
+    },
+    "arithmetic_overflow": {
+      "f1": 1.0,
+      "precision": 1.0
+    }
+  },
+  "method": "fewshot_prompt_b8",
+  "pilot_only": false
+}

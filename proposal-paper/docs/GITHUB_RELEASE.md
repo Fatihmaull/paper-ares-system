@@ -2,10 +2,11 @@
 
 **Repository:** https://github.com/Fatihmaull/paper-ares-system
 
-## First push (from this folder)
+## First push (from repo root)
 
 ```powershell
 cd c:\Users\LENOVO\Documents\ares-proposal-paper
+# Paper + pipeline live under proposal-paper/
 git init
 git add .
 git commit -m "ARES v0.1.0-pipeline: proposal, dataset, eval, agents, Helius drivers"

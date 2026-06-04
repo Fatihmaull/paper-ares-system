@@ -26,7 +26,7 @@ def main() -> int:
     for cmd in STEPS:
         print(">>", " ".join(cmd))
         subprocess.run(cmd, check=True)
-    print("Pipeline complete. Proposal PDF: .\\compile.ps1")
+    print("Pipeline complete. Proposal PDF: .\\compile.ps1 (or ..\\compile.ps1 from repo root)")
     return 0
 
 

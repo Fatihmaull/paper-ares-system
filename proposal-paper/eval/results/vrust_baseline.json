@@ -1,0 +1,10 @@
+{
+  "method": "vrust_rules_proxy",
+  "vrust_installed": false,
+  "test": {
+    "precision": 1.0,
+    "recall": 0.8163,
+    "f1": 0.8989,
+    "fpr": 0.0
+  }
+}

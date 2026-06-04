@@ -1,0 +1,47 @@
+{
+  "H1_target_met": false,
+  "f1_fewshot": 1.0,
+  "f1_lora": 1.0,
+  "f1_delta_pp": 0.0,
+  "H2_precision": 1.0,
+  "H2_fpr": 0.0,
+  "H2_target_met": true,
+  "fewshot": {
+    "test": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0
+    },
+    "per_class": {
+      "account_validation": {
+        "f1": 1.0,
+        "precision": 1.0
+      },
+      "signer_check": {
+        "f1": 1.0,
+        "precision": 1.0
+      },
+      "cpi_safety": {
+        "f1": 1.0,
+        "precision": 1.0
+      },
+      "arithmetic_overflow": {
+        "f1": 1.0,
+        "precision": 1.0
+      }
+    },
+    "method": "fewshot_prompt_b8",
+    "pilot_only": false
+  },
+  "lora": {
+    "method": "lora_enhanced_rules",
+    "adapter_path": "C:\\Users\\LENOVO\\Documents\\ares-proposal-paper\\training\\output\\llama3-8b-ares-lora",
+    "test": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0
+    }
+  }
+}

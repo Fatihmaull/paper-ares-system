@@ -1,0 +1,30 @@
+{
+  "account_validation": {
+    "tp": 10,
+    "fp": 0,
+    "tn": 30,
+    "fn": 9,
+    "class": "account_validation"
+  },
+  "signer_check": {
+    "tp": 10,
+    "fp": 0,
+    "tn": 39,
+    "fn": 0,
+    "class": "signer_check"
+  },
+  "cpi_safety": {
+    "tp": 10,
+    "fp": 0,
+    "tn": 39,
+    "fn": 0,
+    "class": "cpi_safety"
+  },
+  "arithmetic_overflow": {
+    "tp": 10,
+    "fp": 0,
+    "tn": 39,
+    "fn": 0,
+    "class": "arithmetic_overflow"
+  }
+}
